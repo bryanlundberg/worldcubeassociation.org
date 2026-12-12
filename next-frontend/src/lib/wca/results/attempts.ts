@@ -18,7 +18,7 @@ function compareAttemptResults(attemptResult1: number, attemptResult2: number) {
 }
 
 function mean(x: number, y: number, z: number) {
-  return Math.round((x + y + z) / 3);
+  return (x + y + z) / 3;
 }
 
 function meanOf3(attemptResults: number[]) {
@@ -33,9 +33,9 @@ function averageOf5(attemptResults: number[]) {
 }
 
 /* See: https://www.worldcubeassociation.org/regulations/#9f2 */
-function roundOver10Mins(value: number) {
+function roundAverage(value: number) {
   if (!isComplete(value)) return value;
-  if (value <= 10 * 6000) return value;
+  if (value <= 10 * 6000) return Math.round(value);
   return Math.round(value / 100) * 100;
 }
 
@@ -82,7 +82,7 @@ export function average(attemptResults: number[], eventId: string): number {
       case 2:
         return SKIPPED_VALUE;
       case 3:
-        return meanOf3(scaled);
+        return Math.round(meanOf3(scaled));
       default:
         throw new Error(
           `Invalid number of attempt results, expected 1, 2, or 3, given ${attemptResults.length}.`,
@@ -92,9 +92,9 @@ export function average(attemptResults: number[], eventId: string): number {
 
   switch (attemptResults.length) {
     case 3:
-      return roundOver10Mins(meanOf3(attemptResults));
+      return roundAverage(meanOf3(attemptResults));
     case 5:
-      return roundOver10Mins(averageOf5(attemptResults));
+      return roundAverage(averageOf5(attemptResults));
     default:
       throw new Error(
         `Invalid number of attempt results, expected 3 or 5, given ${attemptResults.length}.`,
